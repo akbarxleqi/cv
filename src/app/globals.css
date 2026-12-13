@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --ide-bg: #1e1e1e;
+  --ide-text: #d4d4d4;
+  --scrollbar-thumb: #6e6e6e;
+  --scrollbar-track: #1e1e1e;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: var(--ide-bg);
+  color: var(--ide-text);
+  margin: 0;
+  padding: 0;
+}
+
+/* Native <dialog> modal scroll containment & backdrop styling */
+dialog.ide-dialog[open] {
+  margin: 10vh auto auto;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+/* Modern standard scrollbar styling (no transition on scrollbar-color) */
+.ide-scroller {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+/* Legacy fallback for browsers without scrollbar-color support */
+@supports not (scrollbar-color: auto) {
+  .ide-scroller {
+    scrollbar-width: auto;
+  }
+
+  .ide-scroller::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ide-scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  .ide-scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
